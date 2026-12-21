@@ -1,0 +1,14 @@
+[package]
+name = "dapple"
+version = "0.1.0"
+edition = "2024"
+description = "A tag engine: a pure library with no storage and no application inside it"
+license = "MIT AND Unicode-3.0"
+repository = "https://github.com/ZurNetwork/dapple"
+
+[dependencies]
+unicode-normalization = "=0.1.26"
+winnow = "1.0.5"
+
+[dev-dependencies]
+proptest = "1.12.0"

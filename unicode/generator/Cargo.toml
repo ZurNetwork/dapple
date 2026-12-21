@@ -1,0 +1,11 @@
+[package]
+name = "dapple-unicode-generator"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Builds src/unicode/tables.rs from the Unicode Character Database files in unicode/ucd/."
+
+# Its own workspace: the generator is a build tool, not part of the dapple crate.
+[workspace]
+
+[dependencies]

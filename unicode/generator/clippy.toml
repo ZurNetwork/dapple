@@ -1,0 +1,2 @@
+# The generator parses ASCII source files; the ban on toolchain character functions in the
+# repository's clippy.toml is for the dapple crate, so this file replaces it with nothing.

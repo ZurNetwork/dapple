@@ -1,0 +1,19 @@
+# Character and string classification comes from the pinned tables in `src/unicode/`, never from
+# the toolchain: its Unicode version moves with each Rust release, and canonical tag text is stored.
+disallowed-methods = [
+    { path = "char::is_whitespace", reason = "use unicode::is_white_space" },
+    { path = "char::is_alphabetic", reason = "use unicode::general_category" },
+    { path = "char::is_alphanumeric", reason = "use unicode::general_category" },
+    { path = "char::is_numeric", reason = "use unicode::general_category" },
+    { path = "char::is_lowercase", reason = "use unicode::general_category" },
+    { path = "char::is_uppercase", reason = "use unicode::general_category" },
+    { path = "char::is_control", reason = "use unicode::general_category" },
+    { path = "char::to_lowercase", reason = "use unicode::lowercase_full" },
+    { path = "char::to_uppercase", reason = "no pinned uppercase table; tags are lowercased" },
+    { path = "str::to_lowercase", reason = "use unicode::lowercase_full" },
+    { path = "str::to_uppercase", reason = "no pinned uppercase table; tags are lowercased" },
+    { path = "str::trim", reason = "toolchain White_Space; use unicode::is_white_space" },
+    { path = "str::trim_start", reason = "toolchain White_Space; use unicode::is_white_space" },
+    { path = "str::trim_end", reason = "toolchain White_Space; use unicode::is_white_space" },
+    { path = "str::split_whitespace", reason = "toolchain White_Space; use unicode::is_white_space" },
+]

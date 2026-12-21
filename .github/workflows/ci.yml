@@ -1,0 +1,39 @@
+name: CI
+on:
+  pull_request:
+    # main, and the release branches.
+    branches: [main, 'feature/**']
+  push:
+    branches: [main]
+permissions:
+  contents: read
+env:
+  # rustup gets a home on the job's own disk. Updating the toolchain baked into a container
+  # image in place fails with "Invalid cross-device link" whenever a new stable is out.
+  RUSTUP_HOME: /tmp/rustup
+  RUSTUP_TOOLCHAIN: stable
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  format:
+    name: format
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: rustup toolchain install stable --profile minimal --component rustfmt
+      - run: cargo fmt --all --check
+  lint:
+    name: lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: rustup toolchain install stable --profile minimal --component clippy
+      - run: cargo clippy --workspace --all-targets -- -D warnings
+  test:
+    name: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: rustup toolchain install stable --profile minimal
+      - run: cargo test --workspace
